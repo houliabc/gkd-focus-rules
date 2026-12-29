@@ -1,9 +1,9 @@
 {
   "id": 2026122701,
-  "name": "抖音精选-只留消息和我",
-  "version": 4,
+  "name": "GKD 自律规则：抖音精选 / 小红书 / B站 / 微信视频号",
+  "version": 13,
   "author": "houliabc",
-  "supportUri": "https://github.com/houliabc/gkd-douyin-minimal",
+  "supportUri": "https://github.com/houliabc/gkd-focus-rules",
   "globalGroups": [],
   "categories": [],
   "apps": [
@@ -11,6 +11,24 @@
       "id": "com.ss.android.yumme.video",
       "name": "抖音精选",
       "groups": [
+        {
+          "key": 1,
+          "name": "启动后自动进入「我」",
+          "desc": "每次进入抖音精选，20 秒内自动点击底部「我」一次",
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "matchRoot": true,
+          "rules": [
+            {
+              "key": 11,
+              "action": "click",
+              "matches": [
+                "[text=\"我\"][vid=\"qyk\"]"
+              ]
+            }
+          ]
+        },
         {
           "key": 8,
           "name": "启动后快速进入「我」(事件节点起查)",
@@ -23,44 +41,9 @@
           ],
           "rules": [
             {
-              "key": 0,
+              "key": 81,
               "action": "click",
               "matches": [
-                "[text=\"我\"][vid=\"qyk\"]"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 1,
-          "name": "启动后自动进入「我」",
-          "desc": "每次进入抖音精选，自动点击底部「我」",
-          "matchTime": 20000,
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "matchRoot": true,
-          "rules": [
-            {
-              "key": 0,
-              "action": "click",
-              "matches": [
-                "[text=\"我\"][vid=\"qyk\"]"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 2,
-          "name": "「首页」自动弹回「我」",
-          "desc": "停留在首页时，自动点击底部「我」",
-          "resetMatch": "app",
-          "matchRoot": true,
-          "rules": [
-            {
-              "key": 0,
-              "action": "click",
-              "matches": [
-                "[vid=\"usg\"]",
                 "[text=\"我\"][vid=\"qyk\"]"
               ]
             }
@@ -74,7 +57,7 @@
           "matchRoot": true,
           "rules": [
             {
-              "key": 0,
+              "key": 31,
               "action": "click",
               "matches": [
                 "[text=\"AI 抖音\"]",
@@ -84,58 +67,56 @@
           ]
         },
         {
-          "key": 4,
-          "name": "拍摄页自动返回",
-          "desc": "点击底部「+」进入拍摄页后，自动按返回键",
-          "resetMatch": "app",
-          "matchRoot": true,
-          "activityIds": [
-            "com.ss.android.ugc.aweme.shortvideo.ui.VideoRecordNewActivity"
-          ],
-          "rules": [
-            {
-              "key": 0,
-              "action": "back",
-              "matches": [
-                "[text=\"开直播\" || text=\"选择音乐\"]"
-              ]
-            }
-          ]
-        },
-        {
           "key": 5,
-          "name": "视频/直播播放页自动返回",
-          "desc": "进入视频详情/播放页后，自动按返回键",
+          "name": "非搜索进入的视频/图文播放页自动返回",
+          "desc": "视频 DetailActivity：顶栏没有搜索关键词框(vid=et_search_kw)就自动返回，搜索进入的顶栏有 et_search_kw 直接放行。图文 FlowPageActivity：顶栏无论从哪进都没有搜索框，只能靠状态锚点判断（最近一次是搜索页锚点102才放行）",
           "resetMatch": "app",
           "matchRoot": true,
+          "scopeKeys": [
+            1,
+            8,
+            3,
+            6,
+            10,
+            11
+          ],
           "activityIds": [
-            "com.ss.android.ugc.aweme.detail.ui.DetailActivity"
+            "com.ss.android.ugc.aweme.detail.ui.DetailActivity",
+            "com.bytedance.ies.ugc.aweme.photos.detail.flow.page.FlowPageActivity"
           ],
           "rules": [
             {
-              "key": 0,
+              "key": 51,
               "action": "back",
+              "activityIds": [
+                "com.ss.android.ugc.aweme.detail.ui.DetailActivity"
+              ],
               "matches": [
                 "[id=\"android:id/content\"]"
+              ],
+              "excludeAllMatches": [
+                "[vid=\"et_search_kw\"]"
               ]
-            }
-          ]
-        },
-        {
-          "key": 7,
-          "name": "拍摄页权限弹窗自动取消",
-          "desc": "拍摄页弹出「存储空间权限」对话框时，自动点「取消」，随后由上一个规则返回",
-          "resetMatch": "app",
-          "matchRoot": true,
-          "activityIds": [
-            "com.ss.android.ugc.aweme.shortvideo.ui.VideoRecordNewActivity"
-          ],
-          "rules": [
+            },
             {
-              "key": 0,
-              "action": "click",
+              "key": 52,
+              "name": "非搜索进入的图文详情自动返回",
+              "action": "back",
+              "activityIds": [
+                "com.bytedance.ies.ugc.aweme.photos.detail.flow.page.FlowPageActivity"
+              ],
               "matches": [
-                "[text=\"取消\"]"
+                "[id=\"android:id/content\"]"
+              ],
+              "preKeys": [
+                100,
+                101,
+                31,
+                61,
+                11,
+                81,
+                51,
+                111
               ]
             }
           ]
@@ -152,10 +133,506 @@
           ],
           "rules": [
             {
-              "key": 0,
+              "key": 61,
               "action": "back",
               "matches": [
                 "[id=\"android:id/content\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 10,
+          "name": "状态锚点（我页/消息页/搜索页，无操作）",
+          "desc": "无感锚点：只记录当前所在页面供首页中转/图文拦截规则判断来源，界面不会有任何变化",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "actionCd": 2000,
+          "rules": [
+            {
+              "key": 100,
+              "name": "锚点-我页",
+              "action": "none",
+              "matches": [
+                "[text=\"我的主页\"][visibleToUser=true]"
+              ]
+            },
+            {
+              "key": 101,
+              "name": "锚点-消息页",
+              "action": "none",
+              "matches": [
+                "[vid=\"ilx\"][visibleToUser=true]"
+              ]
+            },
+            {
+              "key": 102,
+              "name": "锚点-搜索页/搜索详情",
+              "action": "none",
+              "matches": [
+                "[vid=\"et_search_kw\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 11,
+          "name": "首页=搜索中转（自动进搜索 / 从搜索返回时弹回我）",
+          "desc": "从「我/消息」点到首页 → 自动点右上角搜索；从搜索页返回首页 → 自动点「我」弹回",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "scopeKeys": [
+            1,
+            8,
+            3,
+            5,
+            6,
+            10
+          ],
+          "rules": [
+            {
+              "key": 110,
+              "name": "从「我/消息」进首页 → 自动打开搜索",
+              "matches": [
+                "[vid=\"usg\"]",
+                "[desc=\"搜索\"][clickable=true]"
+              ],
+              "preKeys": [
+                100,
+                101,
+                31,
+                61
+              ],
+              "action": "click"
+            },
+            {
+              "key": 111,
+              "name": "从搜索页返回首页 → 点「我」弹回",
+              "matches": [
+                "[vid=\"usg\"]",
+                "[text=\"我\"][vid=\"qyk\"]"
+              ],
+              "preKeys": [
+                102,
+                51
+              ],
+              "action": "click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.xingin.xhs",
+      "name": "小红书",
+      "groups": [
+        {
+          "key": 1,
+          "name": "启动后自动进入「我」",
+          "desc": "每次进入小红书，20 秒内自动点击底部「Me」一次",
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "matchRoot": true,
+          "activityIds": [
+            "com.xingin.xhs.index.v2.IndexActivityV2"
+          ],
+          "rules": [
+            {
+              "key": 11,
+              "action": "click",
+              "matches": [
+                "[desc=\"Me\"][clickable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 10,
+          "name": "状态锚点（我页/消息页/搜索页，无操作）",
+          "desc": "无感锚点：只记录当前所在页面供首页中转/笔记详情拦截判断来源",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "actionCd": 2000,
+          "rules": [
+            {
+              "key": 100,
+              "name": "锚点-我页",
+              "action": "none",
+              "activityIds": [
+                "com.xingin.xhs.index.v2.IndexActivityV2"
+              ],
+              "matches": [
+                "[text=\"Edit Profile\"][visibleToUser=true]"
+              ]
+            },
+            {
+              "key": 101,
+              "name": "锚点-消息页",
+              "action": "none",
+              "activityIds": [
+                "com.xingin.xhs.index.v2.IndexActivityV2"
+              ],
+              "matches": [
+                "[text=\"Messages\"][visibleToUser=true]"
+              ]
+            },
+            {
+              "key": 102,
+              "name": "锚点-搜索页",
+              "action": "none",
+              "activityIds": [
+                "com.xingin.alioth.search.GlobalSearchActivity"
+              ],
+              "matches": [
+                "[desc=\"Back\"][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 11,
+          "name": "首页=搜索中转（自动进搜索 / 从搜索返回时弹回我）",
+          "desc": "小红书首页(Explore) → 自动点右上角 Search 进全局搜索；从搜索返回首页 → 自动点「Me」弹回",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "scopeKeys": [
+            1,
+            10
+          ],
+          "rules": [
+            {
+              "key": 110,
+              "name": "从「我/消息」进首页 → 自动打开搜索",
+              "activityIds": [
+                "com.xingin.xhs.index.v2.IndexActivityV2"
+              ],
+              "matches": [
+                "[desc=\"Explore\"][visibleToUser=true]",
+                "[desc=\"Search\"][clickable=true][visibleToUser=true]"
+              ],
+              "preKeys": [
+                100,
+                101,
+                11
+              ],
+              "action": "click"
+            },
+            {
+              "key": 111,
+              "name": "从搜索页返回首页 → 点「Me」弹回",
+              "activityIds": [
+                "com.xingin.xhs.index.v2.IndexActivityV2"
+              ],
+              "matches": [
+                "[desc=\"Explore\"][visibleToUser=true]",
+                "[desc=\"Me\"][clickable=true][visibleToUser=true]"
+              ],
+              "preKeys": [
+                102
+              ],
+              "action": "click"
+            }
+          ]
+        },
+        {
+          "key": 12,
+          "name": "「Market」页自动弹回「我」",
+          "desc": "点 Market 进入市集页：先自动关闭优惠券弹窗，再自动点底部「Me」弹回我页",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "rules": [
+            {
+              "key": 120,
+              "name": "Market 页 → 点「Me」弹回",
+              "activityIds": [
+                "com.xingin.xhs.index.v2.IndexActivityV2"
+              ],
+              "matches": [
+                "[text=\"Fashion\"][visibleToUser=true]",
+                "[desc=\"Me\"][clickable=true][visibleToUser=true]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 121,
+              "name": "关闭 Market 优惠券弹窗",
+              "activityIds": [
+                "com.xingin.reactnative.ui.XhsReactTranslucentActivity"
+              ],
+              "matches": [
+                "[desc=\"关闭优惠券\"][clickable=true][visibleToUser=true]"
+              ],
+              "action": "click"
+            }
+          ]
+        },
+        {
+          "key": 13,
+          "name": "非搜索进入的笔记详情自动返回",
+          "desc": "从首页推荐/消息等非搜索入口打开笔记(NoteDetailActivity) → 自动按返回；从全局搜索进入的放行（搜索页锚点状态 102 不在白名单）",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "scopeKeys": [
+            1,
+            10
+          ],
+          "activityIds": [
+            "com.xingin.matrix.notedetail.NoteDetailActivity"
+          ],
+          "rules": [
+            {
+              "key": 130,
+              "action": "back",
+              "matches": [
+                "[id=\"android:id/content\"]"
+              ],
+              "preKeys": [
+                100,
+                101,
+                11
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tv.danmaku.bili",
+      "name": "B站",
+      "groups": [
+        {
+          "key": 1,
+          "name": "启动后自动进入「我的」",
+          "desc": "每次进入B站，20 秒内自动点击底部「我的」tab 一次（首页内容不看）",
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "matchRoot": true,
+          "activityIds": [
+            "tv.danmaku.bili.MainActivityV2"
+          ],
+          "rules": [
+            {
+              "key": 11,
+              "action": "click",
+              "matches": [
+                "[desc=\"我的,5之5,标签\"][clickable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 2,
+          "name": "关闭首页「屏蔽推广」弹窗",
+          "desc": "首页推荐卡片广告被点开「屏蔽推广」弹窗时，自动点「不想看…」选项关闭并减少该类推广",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "rules": [
+            {
+              "key": 21,
+              "action": "click",
+              "matches": [
+                "[text=\"屏蔽推广\"]",
+                "[text^=\"不想看\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 10,
+          "name": "状态锚点（我的页/搜索页，无操作）",
+          "desc": "无感锚点：只记录当前所在页面，供首页中转/视频详情拦截判断来源，界面不会有任何变化",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "actionCd": 2000,
+          "rules": [
+            {
+              "key": 100,
+              "name": "锚点-我的页",
+              "action": "none",
+              "activityIds": [
+                "tv.danmaku.bili.MainActivityV2"
+              ],
+              "matches": [
+                "[text=\"离线缓存\"][visibleToUser=true]"
+              ]
+            },
+            {
+              "key": 101,
+              "name": "锚点-搜索页（含搜索结果）",
+              "action": "none",
+              "activityIds": [
+                "com.bilibili.search2.main.BiliMainSearchActivity"
+              ],
+              "matches": [
+                "[vid=\"action_search\"][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 11,
+          "name": "首页=搜索中转 / 关注·会员购弹回「我的」",
+          "desc": "从「我的」点首页 → 自动点顶部搜索栏进搜索页；从搜索页返回首页 → 自动点「我的」弹回；点关注/会员购 → 自动点「我的」弹回。中间「+」(发布内容) 不拦",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "scopeKeys": [
+            1,
+            10
+          ],
+          "rules": [
+            {
+              "key": 110,
+              "name": "从「我的」进首页 → 自动打开搜索",
+              "activityIds": [
+                "tv.danmaku.bili.MainActivityV2"
+              ],
+              "matches": [
+                "[vid=\"expand_search\"][visibleToUser=true]",
+                "[desc=\"搜索栏，按钮\"][clickable=true]"
+              ],
+              "preKeys": [
+                100,
+                21
+              ],
+              "action": "click"
+            },
+            {
+              "key": 111,
+              "name": "从搜索页返回首页 → 点「我的」弹回",
+              "activityIds": [
+                "tv.danmaku.bili.MainActivityV2"
+              ],
+              "matches": [
+                "[vid=\"expand_search\"][visibleToUser=true]",
+                "[desc=\"我的,5之5,标签\"][clickable=true]"
+              ],
+              "preKeys": [
+                101
+              ],
+              "action": "click"
+            },
+            {
+              "key": 112,
+              "name": "关注页 → 点「我的」弹回",
+              "activityIds": [
+                "tv.danmaku.bili.MainActivityV2"
+              ],
+              "matches": [
+                "[desc=\"发布动态\"][clickable=true][visibleToUser=true]",
+                "[text=\"最常访问\"][visibleToUser=true]",
+                "[desc=\"我的,5之5,标签\"][clickable=true]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 113,
+              "name": "会员购页 → 点「我的」弹回",
+              "activityIds": [
+                "tv.danmaku.bili.MainActivityV2"
+              ],
+              "matches": [
+                "[vid=\"mall_fragment_root_view\"][visibleToUser=true]",
+                "[desc=\"我的,5之5,标签\"][clickable=true]"
+              ],
+              "action": "click"
+            }
+          ]
+        },
+        {
+          "key": 20,
+          "name": "非搜索进入的视频详情自动返回",
+          "desc": "视频详情(UnitedBizDetailsActivity)：只有最近状态是搜索页锚点(101)才放行；从我的页/历史/首页推荐/关注等其它入口进入的视频 → 自动按返回",
+          "resetMatch": "app",
+          "matchRoot": true,
+          "scopeKeys": [
+            1,
+            10
+          ],
+          "activityIds": [
+            "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity"
+          ],
+          "rules": [
+            {
+              "key": 200,
+              "action": "back",
+              "activityIds": [
+                "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity"
+              ],
+              "matches": [
+                "[id=\"android:id/content\"]",
+                "[vid=\"video_area\"]"
+              ],
+              "preKeys": [
+                100,
+                11,
+                21,
+                110,
+                111,
+                112,
+                113
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.tencent.mm",
+      "name": "微信（视频号自动返回）",
+      "groups": [
+        {
+          "key": 1,
+          "name": "打开视频号立刻返回",
+          "desc": "只要进入视频号（信息流、单条视频、直播、短剧等，无论从公众号/聊天/搜索哪个入口进）就立刻按返回键退出，防止刷视频号",
+          "matchRoot": true,
+          "rules": [
+            {
+              "key": 11,
+              "action": "back",
+              "activityIds": [
+                "com.tencent.mm.plugin.finder.ui.FinderShareFeedRelUI",
+                "com.tencent.mm.plugin.finder.ui.FinderShareFeedRelUI2",
+                "com.tencent.mm.plugin.finder.ui.FinderShareFeedAffinityUI",
+                "com.tencent.mm.plugin.finder.ui.FinderHomeUI",
+                "com.tencent.mm.plugin.finder.ui.FinderHomeAffinityUI",
+                "com.tencent.mm.plugin.finder.ui.FinderHomeAnimUI",
+                "com.tencent.mm.plugin.finder.ui.FinderSelfUI",
+                "com.tencent.mm.plugin.finder.ui.FinderWxMsgUI",
+                "com.tencent.mm.plugin.finder.ui.FinderShareFeedDetailUI",
+                "com.tencent.mm.plugin.finder.ui.FinderSingleFeedDetailUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLongFeedDetailUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLongVideoDetailUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderFeedRelTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderFeedRelatedTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderRelatedFeedUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderRelatedTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderFollowTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderAllTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderFriendLikeFeedUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderFriendLikeTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderAlbumTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderFavFeedUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderFavTimelineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLikeFeedGridUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderProfileTimeLineUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderProfileAffinityUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderProfileUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderTopicFeedUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderTopicTimelineUI",
+                "com.tencent.mm.plugin.finder.wesee.FinderWeSeeHomeUI",
+                "com.tencent.mm.plugin.finder.search.FinderFeedSearchUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLiveVisitorUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLiveVisitorAffinityUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLiveVisitorWithoutAffinityUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLiveVisitorTopStoryAffinityUI",
+                "com.tencent.mm.plugin.finder.feed.ui.FinderLiveReplayUI",
+                "com.tencent.mm.plugin.finder.drama.timeline.FinderNativeDramaTimelineUI",
+                "com.tencent.mm.plugin.finder.drama.detail.FinderNativeDramaDetailUI"
+              ],
+              "matches": [
+                "[childCount=0][depth=0]"
               ]
             }
           ]
