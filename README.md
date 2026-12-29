@@ -60,9 +60,9 @@ HyperOS 上微信 8.0.81 对无障碍隐藏了整棵节点树（`rootInActiveWin
 
 ## 📸 运行截图
 
-![GKD 首页规则运行状态](https://houlir2.dpdns.org/2026/12/8967cb45dc2c2c109af3509a99843a3e.png)
+![GKD 首页规则运行状态（早期 v4 截图示例）](https://houlir2.dpdns.org/2026/12/8967cb45dc2c2c109af3509a99843a3e.png)
 
-> 截图为 GKD 首页的规则运行状态示例，不含账号、聊天内容或设备隐私信息。
+> 上图为早期 v4 的 GKD 首页运行状态示例，不含账号、聊天内容或设备隐私信息；后续版本规则以 `gkd.json` 为准。
 
 ## 📋 当前规则（v13）
 
