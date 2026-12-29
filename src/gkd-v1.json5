@@ -4,7 +4,7 @@
   name: '抖音精选-只留消息和我',
   version: 1,
   author: 'houliabc',
-  supportUri: 'https://github.com/houliabc/gkd-douyin-minimal',
+  supportUri: 'https://github.com/houliabc/gkd-focus-rules',
   apps: [
     {
       id: 'com.ss.android.yumme.video',

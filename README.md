@@ -5,7 +5,7 @@
 - **抖音精选、小红书、B站**：只保留「我」与搜索，首页作为搜索中转，非搜索进入的内容详情自动返回；
 - **微信**：只要进入视频号（信息流、单条视频、直播、短剧、视频号主页 / 消息 / 收藏 / 话题 / 搜索等）就立刻按返回键退出，正常聊天、公众号文章、朋友圈不受影响。
 
-> 原仓库名 `gkd-douyin-minimal` 已更名为 **`gkd-focus-rules`**，规则内容和订阅地址也已扩展为多 App 通用版本。旧地址可能由 GitHub 自动跳转，建议在 GKD 中改用下面的新地址。
+> 本仓库已扩展为多 App 通用的 **GKD 自律规则**，请直接使用下面的订阅地址。
 
 ## 📦 订阅地址
 
@@ -21,7 +21,7 @@ https://raw.githubusercontent.com/houliabc/gkd-focus-rules/main/gkd.json
 https://cdn.jsdelivr.net/gh/houliabc/gkd-focus-rules@main/gkd.json
 ```
 
-> 订阅 ID 保持为 `2026122701`，当前版本 `v13`；从旧仓库地址切换过来后，GKD 会按同一订阅 ID 更新。
+> 订阅 ID 保持为 `2026122701`，当前版本 `v13`；如果之前在 GKD 中添加过此订阅，会按同一订阅 ID 自动更新到当前版本。
 
 ## 📱 支持的 App
 
