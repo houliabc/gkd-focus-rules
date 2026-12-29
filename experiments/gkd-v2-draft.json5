@@ -1,0 +1,84 @@
+// GKD 订阅：抖音精选（com.ss.android.yumme.video）—— 只留「消息」和「我」
+// v2 草稿（尚未在手机上验证；等用户加时后实测）
+{
+  id: 2026122701,
+  name: '抖音精选-只留消息和我',
+  version: 2,
+  author: 'houliabc',
+  supportUri: 'https://github.com/houliabc/gkd-douyin-minimal',
+  apps: [
+    {
+      id: 'com.ss.android.yumme.video',
+      name: '抖音精选',
+      groups: [
+        {
+          key: 1,
+          name: '启动后自动进入「我」',
+          desc: '打开抖音精选后，自动点击底部导航栏的「我」',
+          matchTime: 20000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            { key: 0, matches: '[text="我"][vid="qyk"]', action: 'click' },
+          ],
+        },
+        {
+          key: 2,
+          name: '「首页」自动弹回「我」',
+          desc: '停留在首页（顶部出现 热门/放映厅/关注/推荐 标签）时，自动点击底部「我」',
+          matchTime: 86400000,
+          resetMatch: 'app',
+          rules: [
+            { key: 0, matches: ['[vid="usg"]', '[text="我"][vid="qyk"]'], action: 'click' },
+          ],
+        },
+        {
+          key: 3,
+          name: '「AI」页自动弹回「我」',
+          desc: '进入 AI 抖音 页后，自动点击底部「我」',
+          matchTime: 86400000,
+          resetMatch: 'app',
+          rules: [
+            { key: 0, matches: ['[text="AI 抖音"]', '[text="我"][vid="qyk"]'], action: 'click' },
+          ],
+        },
+        {
+          key: 4,
+          name: '拍摄页自动返回',
+          desc: '点击底部「+」进入拍摄页后，自动按返回键',
+          matchTime: 86400000,
+          resetMatch: 'app',
+          activityIds: ['com.ss.android.ugc.aweme.shortvideo.ui.VideoRecordNewActivity'],
+          rules: [
+            { key: 0, matches: '[text="开直播" || text="选择音乐"]', action: 'back' },
+          ],
+        },
+        {
+          key: 5,
+          name: '视频/直播播放页自动返回',
+          desc: '进入视频详情/播放页后，自动按返回键',
+          matchTime: 86400000,
+          resetMatch: 'app',
+          activityIds: ['com.ss.android.ugc.aweme.detail.ui.DetailActivity'],
+          rules: [
+            { key: 0, matches: '[id="android:id/content"]', action: 'back' },
+          ],
+        },
+        {
+          key: 6,
+          name: '其他二级页面自动返回',
+          desc: '观看历史/商城/活动等 H5 页、我的主页等二级页面，自动按返回键',
+          matchTime: 86400000,
+          resetMatch: 'app',
+          activityIds: [
+            'com.bytedance.android.anniex.container.AnnieXHostActivity',
+            'com.ss.android.ugc.aweme.profile.ui.UserProfileActivity',
+          ],
+          rules: [
+            { key: 0, matches: '[id="android:id/content"]', action: 'back' },
+          ],
+        },
+      ],
+    },
+  ],
+}

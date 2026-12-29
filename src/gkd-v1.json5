@@ -1,0 +1,27 @@
+// GKD 订阅：抖音精选（com.ss.android.yumme.video）—— 打开自动进入「我」
+{
+  id: 2026122701,
+  name: '抖音精选-只留消息和我',
+  version: 1,
+  author: 'houliabc',
+  supportUri: 'https://github.com/houliabc/gkd-douyin-minimal',
+  apps: [
+    {
+      id: 'com.ss.android.yumme.video',
+      name: '抖音精选',
+      groups: [
+        {
+          key: 1,
+          name: '启动后自动进入「我」',
+          desc: '打开抖音精选后，自动点击底部导航栏的「我」',
+          matchTime: 20000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            { key: 0, matches: '[text="我"][vid="qyk"]', action: 'click' },
+          ],
+        },
+      ],
+    },
+  ],
+}
